@@ -1,0 +1,52 @@
+type Phase = "work" | "short-break" | "long-break";
+interface Config {
+    work: number;
+    shortBreak: number;
+    longBreak: number;
+    cyclesBeforeLong: number;
+}
+declare const DEFAULT_CONFIG: Config;
+declare const PHASE_LABELS: Record<Phase, string>;
+declare function clampMinutes(value: number): number | null;
+declare function parseAttr(value: string | null): number | null;
+declare function pad(n: number): string;
+declare function formatTime(seconds: number): string;
+declare class PomoTimer extends HTMLElement {
+    static observedAttributes: string[];
+    private shadow;
+    private intervalId;
+    private remaining;
+    private endTime;
+    private phase;
+    private cycleCount;
+    private running;
+    private isMuted;
+    private config;
+    private pendingConfig;
+    private originalTitle;
+    private visibilityHandler;
+    constructor();
+    connectedCallback(): void;
+    disconnectedCallback(): void;
+    attributeChangedCallback(name: string, oldVal: string | null, newVal: string | null): void;
+    start(): void;
+    pause(): void;
+    reset(): void;
+    skip(): void;
+    private tick;
+    private onCycleComplete;
+    private transitionToNextCycle;
+    private phaseDuration;
+    private handleVisibilityChange;
+    private clearInterval;
+    private playSound;
+    private emit;
+    private updateTabTitle;
+    private applyAttributeConfig;
+    private render;
+    private bindEvents;
+    private updateDisplay;
+    private updatePlayButton;
+    private updateMuteButton;
+    private toggleMute;
+}
